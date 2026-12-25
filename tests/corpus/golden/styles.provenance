@@ -1,0 +1,5 @@
+input: tests/corpus/synthetic/styles.epub
+input.sha256: 25fc355f596eec943f3d36d1d25e6f579bdc5c16994c5e86d5755eb24d877330
+command: ce-convert styles.epub styles.md
+command: ce-convert styles.epub styles.txt
+ce-convert: ce-convert 0.2.0

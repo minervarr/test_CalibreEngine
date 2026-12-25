@@ -1,0 +1,262 @@
+# Snabbstartguide för calibre
+
+## Fjärde upplagan
+
+
+
+
+### Av: John Schember
+
+
+
+
+
+Copyright © 2010-2014 John Schember
+
+Licensierad under Creative Commons Attribution-ShareAlike 4.0 International License.  
+
+
+
+
+# Innehållsförteckning
+
++ Introduktion 
++ Installera calibre 
++ Huvudbiblioteksfönstret, även kallat det grafiska användargränssnittet 
++  Vanliga uppgifter  
+	+ Uppgift 1: Organisera 
+	+  Uppgift 2: Konvertering  
+		+ 2.1: Bakgrund 
+		+ 2.2: Varför finns det olika e-bokformat? 
+		+ 2.3: Grundläggande om konvertering 
+		+ 2.4: Automatisk konvertering 
+		+ 2.5: Mer robust konvertering 
+		+ 2.6: Begränsningar för konvertering 
+		+ 2.7: DRM: Konverteringsskurken 
+
+	+ Uppgift 3: E-bokredigeraren 
+	+ Uppgift 4: Hämta nyheter 
+	+  Uppgift 5: Interagera med e-bokläsenheter  
+		+ 5.1: Lägga en e-bok på din e-bokläsenhet 
+		+ 5.2: Valfri konfiguration av e-bokläsenhet 
+
+	+ Uppgift 6: E-bokvisaren 
+
++ Var kan man få hjälp 
+
+
+
+# Introduktion
+
+calibre är ett verktyg för e-bokhantering med öppen källkod. Enkelt sagt, calibre låter dig organisera ditt e-bokbibliotek, konvertera e-böcker till diverse format, och interagera med din e-bokläsenhet, allt på ett intuitivt och användarvänligt sätt. Den är kompatibel med Microsoft Windows 8 och framåt – samt Apple macOS \(och olika varianter av Linux\). Det skapades av Kovid Goyal, som fortfarande leder dess utveckling. Ett antal personer runt om i världen, inklusive mig själv, bidrar till calibres utveckling. I hela den här guiden och dokumenten på nätet ser du "calibre" istället för "Calibre". Det är konventionen som Kovid valde, så det är vad vi använder.
+
+Syftet med calibre är att förenkla hanteringen av ditt e-bokbibliotek. Det gör det här på flera sätt:
+
++ calibre organiserar ditt bibliotek som en databas så att du kan hitta den bok du vill ha när du vill. calibre hanterar enkelt vilken bibliotekstorlek som helst och kan manipulera e-bokmetadata – titel, författare, betyg och så vidare. 
++ calibre konverterar mellan flera e-bokformat. 
++ calibre stöder ett växande antal e-bokläsenheter, inklusive Kindle, Kobo, Nook och många andra. 
+
+calibre består av tre funktionella grupper:
+
++ Det grafiska användargränssnittet. Det här är det typiska sättet att interagera med ditt bibliotek. Alla huvudfunktioner i calibre är tillgängliga via det grafiska användargränssnittet. 
++ En samling kommandoradsverktyg för avancerade calibre-operationer. Till exempel används kommandoradsverktygen av tjänsten ManyBooks för konvertering efter behov. 
++ Ytterligare verktyg med grafiska användargränssnitt som en e-bokvisare och en e-bokredigerare. Dessa verktyg kan nås via det huvudsakliga grafiska användargränssnittet eller direkt. 
+
+
+
+# Installera calibre
+
+Installationsprocessen börjar med att du hämtar installationsprogrammet för ditt operativsystem. Kör installationsprogrammet; när det är klart, starta calibre. Du möts av en välkomstguide som hjälper dig att göra den första konfigurationen av calibre. Den första sidan av guiden låter dig välja lagringsplatsen för ditt e-bokbibliotek.
+
+Om det här är första gången du använder calibre, bör lagringsplatsen inte vara en befintlig e-boksamling, utan en ny tom mapp för calibres exklusiva användning. calibre hanterar e-böckerna du ger den på sitt eget sätt. Tänk på lagringsplatsen som en svart låda. Du gör ingenting med den – calibre hanterar lagringsplatsen för dig. Om du har använt calibre tidigare och installerar en ny version, eller om du har flyttat ditt bibliotek, är det okej att ange en mapp med ett befintligt calibre-bibliotek. calibre är smart nog att känna igen och använda ett befintligt bibliotek när det hittar ett.
+
+Klicka på "nästa" i välkomstguiden, så visas ett val av e-bokläsenhet. Om din enhet inte är listad, eller om du tänker använda mer än en e-bokläsenhet, få inte panik – använd bara standardalternativet "Generisk". Det här valet ger lite konverteringsoptimering för format som kräver fasta storlekar. Klicka på "nästa" och sedan "slutför".
+
+Grattis, du har installerat och konfigurerat calibre\! Du kan när som helst köra välkomstguiden igen genom att klicka på den nedåtriktade pilen till höger om knappen Inställningar \(ser ut som en uppsättning av tre kugghjul\) i övre verktygsfältet och sedan välja "Kör välkomstguide".
+
+
+
+# Huvudbiblioteksfönstret, även kallat det grafiska användargränssnittet
+
+När välkomstguiden är klar visas huvudprogramfönstret. Det finns några komponenter jag vill uppmärksamma. Den centrala delen är boklistan. Den upptar större delen av fönstret och visar böckerna i en tabell. Strax ovanför boklistan ser du sökområdet \(mer om det här senare\) och ovanför det, verktygsfältet. När du ansluter en e-bokläsenhet som stöds visas en "Enhet"-ikon bredvid ikonen "Bibliotek" i verktygsfältet. Du kan växla mellan att se böcker i ditt bibliotek och böcker på din e-bokläsenhet genom att klicka på deras respektive ikoner.
+
+Panelen längst till höger om fönstret visar detaljer om den aktuellt valda boken, inklusive dess omslag. Om du dubbelklickar någonstans i detaljområdet \(inklusive på bokomslaget\) öppnas ett annat fönster som visar mer information om boken. Om du klickar på någon blå text i det här området utförs en åtgärd som är specifik för informationen. Om du till exempel klickar på författarens namn öppnar du din webbläsare och söker på Wikipedia efter information om författaren.
+
+Nederst till höger om fönstret finns fyra ikoner och ordet "Jobb". Om du klickar på någon av dessa ikoner växlar du ett visst tillstånd i det grafiska användargränssnittet. Från vänster till höger:
+
++ Bagagetaggen växlar taggbläddraren \(till vänster om fönstret\). Mer om det här senare. 
++ Den böjda pilen växlar omslagsbläddraren. Omslagsbläddraren visar bokomslaget på ett sätt som liknar hur en jukebox visar album. Den valda boken ligger i mitten medan närliggande omslag visas i en vinkel. Du kan navigera genom bokomslagen med vänster och höger piltangent på tangentbordet. Boklistan är fortfarande synlig under omslagsbläddrarens område. 
++ De nio rutorna i ett rutnät växlar omslagsrutnätsvyn. Omslagsrutnätsvyn ersätter boklistan med ett rutnät av bokomslag. Du kanske vill tänka på det här som en bokhylla. 
++ Boken växlar visning av bokdetaljspanelen till höger. 
++ Jobbindikatorn är en av de viktigaste delarna av det grafiska användargränssnittet. Det här är ordet "Jobb:", numret bredvid det och den cirkulära framstegsindikatorn. När calibre arbetar med något \(konverterar, överför böcker till läsenheten, hämtar nyheter med mera\) roterar den cirkulära ikonen och numret visar hur många jobb calibre arbetar med. Du kan klicka på någon del av jobbindikatorn för att visa mer detaljer om de pågående jobben. 
+
+
+
+# Vanliga uppgifter
+
+Låt oss ta en titt på några av de vanliga uppgifterna som calibre används för:
+
+1. Organisera ditt e-bokbibliotek 
+2. Konvertera 
+3. Redigera e-böcker 
+4. Hämta nyheter från webbplatser 
+5. Hantera enheter 
+6. Visa e-böcker 
+
+
+
+## Uppgift 1: Organisera
+
+Den första delen av organiseringen är att få dina e-böcker i calibres bibliotek. Klicka på knappen "Lägg till böcker" i verktygsfältet högst upp i fönstret och välj sedan de e-böcker som du vill att calibre ska importera. När calibre importerar dina e-böcker gör den en kopia av dem på den lagringsplats du angav under första installationen. När du har lagt till en e-bok behöver calibre inte längre tillgång till originalfilen.
+
+Under en e-bokimport försöker calibre att läsa metadata från e-boken. Metadata är information om boken som lagras i själva e-boken. Olika format stöder olika information. Ofta är informationen ofullständig eller helt enkelt fel. Oroa dig inte - calibre gör det enkelt att åtgärda det här. Välj boken vars metadata du vill ändra genom att klicka på boktiteln i huvudfönstret. Klicka sedan på "Redigera metadata" längst upp i verktygsfältet \(till höger om knappen "Lägg till böcker"\) och metadataredigeraren öppnas.
+
+Det enkla sättet att rätta metadata är att fylla i titeln och författaren och sedan klicka på knappen "Hämta metadata" längst ned i mitten av dialogrutan Redigera metadata. calibre visar eventuella matchningar för de uppgifter som angivits. Om det finns mer än ett resultat, markera den post som ser ut som den bästa matchningen. Många uppgifter borde fyllas i nu.
+
+Ovanför knappen "Hämta metadata" och upp till höger om omslagsbilden finns knappen "Hämta omslag". Om boken inte har ett omslag som visas eller om du inte gillar omslaget klickar du på knappen för att försöka få calibre att hämta ett annat från internet.
+
+Nu när du har dina e-böcker i calibre finns det några olika sätt att hitta specifika e-böcker i ditt bibliotek. Direktsökning är ett av de snabbaste sätten. Ovanför boklistan finns ett sökfält. Tänk på det som att ha Google inbyggd i calibre. Skriv bara några nyckelord i sökfältet. Prova författaren, titeln, serien eller något annat från e-bokens metadata. E-böcker som matchar dina söktermer visas som filtrerade resultat. De andra e-böckerna finns fortfarande i ditt bibliotek men de kommer inte att visas om sökuttrycket inte hittar dem.
+
+Du kan också använda taggbläddraren för att söka i ditt bibliotek. Längst till vänster finns taggbläddraren. Om du inte ser något till vänster om boklistan klickar du på ikonen med bagagetaggen längst ner till höger av huvudfönstret. En lista visas till vänster om biblioteket. Den låter dig se specifika deluppsättningar i ditt bibliotek. Genom att klicka på ikonen till vänster om varje tagg kan du bara visa e-böcker som matchar det här kriteriet. Ett plus söker efter alla böcker som matchar och ett minus söker efter alla böcker som inte matchar. Observera att när du aktiverar poster i taggbläddraren läggs sökförfrågningar till sökfältet. Taggbläddraren är verkligen bara ett enkelt sätt att skapa sökförfrågningar. Du kan skriva in förfrågan direkt i sökfältet och se samma resultat.
+
+
+
+## Uppgift 2: Konvertering
+
+Det här är förmodligen den mest användbara och mest komplexa funktionen som calibre erbjuder. Tre av de mest populära e-bokläsenheterna idag är Amazon Kindle, Kobo och Barnes & Noble Nook. Tyvärr läser inte alla dessa enheter samma typer av e-böcker. Den här röran är som den i musikvärlden där du kan hitta sådana format som WMA, MP3 och AAC. I e-böcker finns samma förvirring – the Tower of eBabel, som vissa kallar det.
+
+### 2.1: Bakgrund
+
+Om du bara köper e-böcker från butiken kopplad till din läsenhet — till exempel Amazon Kindle Store eller Kobo Store, behöver du inte oroa dig för något av det här. Men det finns mycket bra skäl till varför du borde veta om de största formaten, vilka format som stöds av din läsenhet och hur man konverterar mellan format.
+
+Förutom de stora e-bokbutikerna, erbjuder många webbplatser e-böcker. Allt från verk från allmän egendom till romaner \(erbjuds ofta utan kostnad\) av välkända och mindre kända författare. Ikonen "Hämta böcker" i verktygsfältet låter dig enkelt söka i och jämföra olika butiker via en sökdialog för butiker. Det här gör att du kan söka i många olika butiker \(avmarkera eller markera de butiker du vill använda till vänster\), stora och små, på samma gång. Det hjälper dig inte bara att hitta det bästa priset utan också rätt format för boken du letar efter. Observera att den här funktionen kopplar dig till en tredjepartsbutik, så att eventuella problem som rör ett inköp ska riktas till butiken själv eftersom calibre inte är en del av det här utbytet.
+
+Ofta kan du hämta e-böcker i olika format, men du hittar dem inte alltid i ett format som din e-bokläsenhet stöder. Det är här konvertering blir användbart. Det är mycket sannolikt att du kan ta en e-bok och konvertera den till ett format som din läsenhet stöder. Tänk på att du inte kan konvertera e-böcker som använder Digital Rights Management \(DRM\).
+
+I resten av konverteringsdelen kommer jag att fokusera på tre enheter. 1\) Amazon Kindle som stöder AZW3-formatet. 2\) Kobo som stöder EPUB-formatet. 3\) Barnes & Noble Nook som också stöder EPUB-formatet. Även om både Kobo och Nook använder EPUB-formatet kan böcker som köpts från en butik kanske inte läsas på en annan enhet på grund av DRM.
+
+### 2.2: Varför finns det olika e-bokformat?
+
+Tekniska framsteg är en anledning till att så många olika e-bokformat existerar. Det är faktiskt den största anledningen. Precis som vid övergången från VHS till DVD och nu till Blu-Ray, ersätts äldre format som skapades för att lösa problemen vid den tiden med nyare format som bättre tillgodoser dagens behov. Ett bra exempel på det här är de e-böcker som folk läste på 90-talet på sina handdatorer. Dessa enheter var mycket begränsade i vad de kunde visa. E-bokläsenheter idag är mycket mer avancerade. De kan visa stora bilder och hantera avancerad formatering. Dessa nyare enheter behövde uppdaterade format som kunde tillhandahålla dessa funktioner.
+
+E-bokformaten förändras ständigt. Medan nya format inte introduceras så ofta uppdateras befintliga format \(som EPUB\) ständigt. Till exempel övergången från EPUB 2 till EPUB 3. En stor förändring i EPUB 3 är att EPUB kan stödja ljud och video. Även om stöd för ljud och video kan verka motsägelsefullt i en e-*bok*, är det logiskt om man tänker på e-böcker som interaktiva medier. Tillsammans med en surfplatta eller telefon kan ljud och video fungera mycket bra och förbättra läsupplevelsen.
+
+En annan viktig orsak till spridningen av e-bokformat är exklusivitet. Många leverantörer gillar att styra sitt eget proprietära format så att de inte är beroende av externa företag. De har också fördelen av att kunna licensiera sitt format för användning av andra. Slutligen kan kontrollen av formatet låsa in användare i deras plattform. Eftersom e-böcker är relativt nya går de igenom samma växtvärk som Betamax och VHS eller HD-DVD och Blu-Ray gick igenom. EPUB-formatet, från International Digital Publishing Forum \(IDPF\), är en industristandard avsedd för att minska dessa problem.
+
+### 2.3: Grundläggande om konvertering
+
+Det första du behöver göra är att ta reda på vilka format din e-bokläsenhet stöder. Kindle stöder AZW3, MOBI, PRC, AZW1, TPZ, PDF och TXT. Kobo stöder EPUB, PDF, MOBI, RTF, CBZ, CBR och TXT. Nook stöder EPUB och PDF. Låt inte det här skrämma eller förvirra dig; alla större e-bokläsenheter stöder flera format. Trots alla dessa förkortningar behöver du bara oroa dig för det föredragna formatet för e-bokläsenheten. Det här föredragna formatet är det som ger den bästa formateringen. Som jag nämnde tidigare för Kindle, behöver du verkligen bara oroa dig för AZW3. För Kobo och Nook behöver du bara oroa dig för EPUB. Det är dock en bra idé att känna till alla format som stöds eftersom det inte vore logiskt att konvertera en MOBI till AZW3 för att läsa på din Kindle eftersom Kindle redan kan läsa MOBI. Konvertering är bara nödvändig för att fylla i luckorna. Om du till exempel vill läsa en EPUB på din Kindle kan du konvertera EPUB till AZW3.
+
+### 2.4: Automatisk konvertering
+
+Automatisk konvertering av e-böcker med calibre är enkelt och okomplicerat:
+
+1. Öppna calibre och välj den e-bok som ska konverteras i bibliotekslistan. 
+2. Anslut din e-bokläsenhet till din dator. calibre tar en stund att upptäcka och skanna din e-bokläsenhet. 
+3. Klicka på knappen "Överför till enhet" i det övre verktygsfältet. 
+4. calibre är smart nog att veta om boken är i ett format som stöds av din läsenhet. Om den inte är det kommer calibre att fråga dig om du vill konvertera automatiskt. Säg ja, och calibre tar hand om konverteringen och lägger boken på din läsenhet. 
+
+Det var allt. Att göra det är lättare än det låter, därför att allt du behöver göra är att välja den bok du vill ha på din enhet och klicka på "Överför till enhet". calibre tar hand om format och konvertering åt dig.
+
+### 2.5: Mer robust konvertering
+
+Automatisk konvertering är det enklaste sättet och i de flesta fall allt du behöver göra. Det finns dock ett stort antal alternativ som ger dig kontroll över konverteringsprocessen. Klicka på knappen "Konvertera böcker" i verktygsfältet. Den här skärmen ser väldigt komplicerad ut, men inse att de flesta alternativen här inte behöver ändras från standard. De flesta av alternativen behöver bara ändras i speciella fall. Det finns ett alternativ som är mycket viktigt och kan behöva ändras. Överst till höger finns det en nedrullningsmeny för "Utmatningsformat". Det här styr vilket format konverteringen kommer att generera. Kindle-ägare väljer AZW3 medan Kobo- och Nook-ägare väljer EPUB.
+
+I konverteringsdialogen finns det några saker att kontrollera innan du klickar på "OK" för att börja konverteringen. Det första du behöver göra är att dubbelkolla metadata och göra justeringar om det behövs. Klicka också på "Utseende & känsla" på vänster sida. Alternativet "Ta bort mellanrum mellan stycken" är väldigt populärt. Det kommer att göra att stycken formateras med ett indrag i början istället för att separera dem med en tom rad. Det får resultatet att se mer ut som en tryckt bok än standard, vilket ser ut som en webbplats.
+
+Klicka sedan på "Sidinställning". Om du inte valt din enhet under välkomstguiden kan du ställa in den här. Inmatnings- och utmatningsprofilerna ger specialiserad optimering för den valda enheten. Var medveten om att inte alla format påverkas av profilen.
+
+Det är det för de grundläggande konverteringsalternativen. Varje alternativ i konverteringsdialogen har en beskrivning av vad det gör, som visas när du håller muspekaren över den. Titta igenom alternativen och prova dig fram för att skapa ett resultat som passar dig. Alternativ som anges i konverteringsdialogrutan sparas separat för varje bok. Varje gång du klickar på konvertera för en viss e-bok kommer calibre ihåg alternativen från den senaste gången du konverterade den. Däremot kommer dina ändringar inte att tillämpas på andra e-böcker i ditt bibliotek.
+
+Genom att klicka på "OK" stängs dialogrutan och konverteringen påbörjas.
+
+När konverteringen är klar \(titta på jobbindikatorn\) klickar du på den nedåtriktade pilen till höger om knappen "Överför till enhet". Välj ett av alternativen "Överför specifikt format" \(huvudminne är vanligtvis det bästa valet\). En dialogruta visas som frågar dig vilket format du vill överföra. Välj det format du valde i konverteringsalternativen. Det här låter dig ange vilket format du vill överföra till din enhet. Om du inte specifikt väljer ett format och bara klickar på knappen "Överför till enhet" kommer calibre att skicka det "föredragna" formatet för den anslutna läsenheten. Det föredragna formatet är baserat på en konfigurerbar preferenslista som är enhetsspecifik.
+
+### 2.6: Begränsningar för konvertering
+
+Ett problem som ofta uppstår vid konvertering är att formatering saknas eller är ofullständig. Inte alla e-bokformat stöder samma formatering, så layoutdetaljer kan gå förlorade vid konvertering från ett format till ett annat. Formateringsattribut, som fet och kursiv, kommer att bevaras i de flesta fall men komplex sidlayout kanske inte bevaras. Både AZW3 och EPUB stöder komplex formatering, så du behöver inte oroa dig för det här så mycket när du konverterar mellan dessa format.
+
+Konvertering flyttar bara över det som indata innehåller till ett annat format. Det kommer inte att lägga till något som inte redan fanns i inmatningen till utmatningen. Om inmatningen är dåligt formaterad blir utmatningen det också.
+
+Det finns några konverteringsalternativ, sök & ersätt och heuristisk bearbetning, som tillåter vissa ändringar av e-bokens innehåll. Dessa alternativ ska användas med försiktighet. Eftersom de ändrar e-bokens innehåll finns det möjlighet att förlora något av misstag. Det är bäst att undvika dessa alternativ om du inte vet vad du gör.
+
+### 2.7: DRM: Konverteringsskurken
+
+DRM är en akronym för Digital Rights Management.
+
+Låt oss tänka på fysiska böcker för ett ögonblick. Med en fysisk bok kan du låna eller sälja din bok. Men när du gör det, är du utan boken. Med e-böcker är det inte nödvändigtvis fallet. E-böcker är bara filer på din dator och de kan kopieras valfritt antal gånger och ges bort hur många gånger som helst. DRM utformades för att förhindra obegränsad kopiering av en elektronisk fil. Vissa användare av e-bokläsenheter skulle säga att det är ett praktiskt sätt för företag att försöka låsa användare till ett visst varumärke.
+
+DRM "möjliggör" \(i verkligheten omöjliggör\) olika slutanvändarrättigheter som bestämts av utgivaren och säljaren. Vissa e-böcker med DRM kan inte läsas på mer än en enhet. Vissa tillåter endast delvis kopiering och utskrift. Vissa kan till och med tillåta utlåning, en funktion som delas med fysiska böcker. Enkelt uttryckt begränsar DRM vad du kan göra med din e-bok. Jag tror att Digital * Restrictions* Management är ett mer passande namn.
+
+En e-bok med DRM kan inte konverteras till ett annat format. Det här beror på att konvertering i sig skulle kräva avlägsnande av DRM. Inte alla e-bokformat stödjer DRM och olika e-bokformat stöder olika DRM-begränsningar. Det finns inget sätt att flytta DRM med innehållet vid konvertering. Sålunda hindrar DRM konvertering.
+
+Du kanske är frestad att leta efter något sätt att ta bort DRM från e-böcker för att underlätta konvertering. En varning innan du gör det här: I USA finns en lag som kallas Digital Millennium Copyright Act \(DMCA\). Den här lagen gör det olagligt att kringgå ett kopieringsskyddssystem \(DRM är ett sådant kopieringsskyddssystem\). Det gör det också olagligt att producera eller distribuera verktyg som hjälper till att kringgå sådana skydd. Inte alla bor i USA, men många länder har liknande lagar. Kontrollera dina lokala lagar och inse att även om du kanske bara vill läsa en EPUB som du lagligen köpt på din Kindle, kanske det inte är lagligt att göra det. Om du inte gillar den här orimligheten — och jag gör inte det — prata med de som stiftar lagar i ditt land.
+
+
+
+## Uppgift 3: E-bokredigeraren
+
+calibre innehåller ett verktyg speciellt för redigering av e-böcker. E-bokredigeraren stöder EPUB- och AZW3-format. Högerklicka på någon bok i ditt bibliotek och välj "Redigera bok" för att öppna redigeraren.
+
+Redigeraren är mycket användbar om det finns stavfel du vill korrigera eller layoutändringar du vill göra. Den är ovärderlig när man försöker städa upp en bok som inte konverteras som man vill. Låt dig inte luras, redigeraren är inte bara för enkla uppgifter, den kan hantera även de mest komplexa layouterna.
+
+Förutom att inkludera de funktioner du förväntar dig av en textredigerare \(syntaxmarkering, radnummer och sök/ersätt baserad på reguljära uttryck\) stöder den också ett stort antal funktioner specifika för e-böcker:
+
++ Filförhandsvisning 
++ Redigering av innehållsförteckning 
++ Inbäddat teckensnittsstöd inklusive delmängder 
++ Förbättra skiljeteckenhantering 
++ Ta bort oanvända CSS-regler 
++ Felkontroll 
++ Mycket, mycket mer 
+
+
+
+## Uppgift 4: Hämta nyheter
+
+Den här funktionen i calibre förbises ofta. calibre har inbyggt stöd för att hämta nyheter från en mängd olika källor. I skrivande stund stöds 1543 källor \("recept"\) från hela världen, både kostnadsfritt innehåll och betalinnehåll stöds. Den verkliga fördelen med att calibre hanterar dina nyhetsabonnemang är att efter att innehållet hämtats kommer det att formateras för att kunna läsas på din e-bokläsenhet. Du kan dock fortfarande läsa nyheterna direkt på din dator. Om du ska läsa de hämtade nyheterna på en e-bokläsenhet är det bäst att gå till "Inställningar", välja "Beteende" och ange "Önskat utmatningsformat" i Gemensamma alternativ till det föredragna formatet för din e-bokläsenhet. Det här skulle vara AZW3 för Kindle och EPUB för Kobo och Nook.
+
+Klicka på knappen "Hämta nyheter" i det övre verktygsfältet för att öppna schemaläggaren för nyhetshämtning. Med så många källor är det bäst att hitta de du gillar och ställa in dem för automatisk hämtning vid en tid som passar dig. Om du inte vill schemalägga automatiska hämtningar och hellre hanterar det manuellt så kan du göra det. Använd bara knappen "Hämta nu" som visas när du har valt en nyhetskälla.
+
+I nyhetshämtningsschemaläggaren kan du expandera de kategorier som är relevanta för dig \(på språk du kan läsa\) genom att klicka på trianglarna till vänster om språkgrupperingarna. Titta igenom posterna för något av intresse. När du hittar en markerar du den och markerar kryssrutan "Schemalägg för hämtning" till höger eller klickar på "Hämta nu". Du kan också ange hur ofta och när du vill att den ska hämtas. När innehållet har hämtats konverteras det till en e-bok enligt dina konverteringspreferenser.
+
+Som standard överför calibre automatiskt de hämtade nyheterna till enheten när du ansluter din e-bokläsenhet. Om du inte vill att det här ska hända och hellre vill överföra manuellt, går du till "Inställningar", väljer kategorin "Beteende" och avmarkerar "Skicka automatiskt hämtade nyheter till e-bokläsenheten". Om du vill att nyheterna ska skickas automatiskt till läsenheten är det vanligtvis en bra idé att markera "Ta bort nyheter från bibliotek när de automatiskt överförs till läsenheten".
+
+
+
+## Uppgift 5: Interagera med e-bokläsenheter
+
+Jag anser att anledningen till att folk börjar läsa e-böcker i stället för fysiska böcker \(p-böcker\) är e-bokläsenheterna. Det var just därför jag började samla på e-böcker. calibre har fullt stöd för en mängd olika e-bokläsenheter. Totalt stöder calibre för närvarande över 40 e-bokläsenheter. Ja, över 40. Allt från e-bläcksenheter som Kindle, Kobo och Nook till mobiltelefoner och surfplattor.
+
+### 5.1: Lägga en e-bok på din e-bokläsenhet
+
+Anslut din e-bokläsenhet till din dator och starta calibre om det inte redan körs. Om enheten stöds av calibre visas en "Enhet"-ikon bredvid knappen "Bibliotek" i verktygsfältet. Om du klickar på ikonen "Enhet" växlar du boklistan från ditt bibliotek till en lista över e-böcker på din anslutna enhet. Om du vill överföra en e-bok till din enhet växlar du tillbaka till ditt bibliotek genom att välja "Bibliotek" och sedan klicka på "Överför till enhet" i verktygsfältet. Det är verkligen så enkelt. En annan ofta använd funktion är att ta bort e-böcker från enheten genom att välja en bok på enheten och klicka på knappen "Ta bort böcker" i det övre verktygsfältet.
+
+När du är klar med att hantera e-böckerna på enheten klickar du på nedpilen bredvid knappen "Enhet". Du kommer att se en utmatningsikon \(uppåtriktad triangel i en cirkel\). Genom att klicka på ikonen för utmatning kopplas din e-bokläsenhet från datorn. Mata alltid ut enheten innan du kopplar bort den. Dåliga saker kan hända om du inte gör det här.
+
+### 5.2: Valfri konfiguration av e-bokläsenhet
+
+Det finns ett antal olika sätt att konfigurera calibre för att interagera med din enhet, men jag kommer bara att ta upp de två alternativ som ändras oftast.
+
+Öppna "Inställningar" och klicka på "Överföra böcker till enheter". Här kan du anpassa sparmallen för att ändra var e-böcker sparas på din enhet. Om du har erfarenhet av program för musiktaggning där du kan skapa anpassade sparplatser bör det här se väldigt bekant ut. Om du har en enhet som Kindle eller Kobo är det inte särskilt användbart och kan säkert lämnas med standardinställningarna. Om du har en enhet, som Cybook Gen 3, som stöder mappar är det här extremt användbart. Det finns ett antal variabler \(beskrivningar under mallen\) som kan användas för att ändra var böckerna sparas. Låt oss titta på ett grundläggande exempel, "favoriter/\{title\} – \{authors\}". \{title\} kommer att ersättas med bokens titel, \{authors\} ersätts med bokens författare och boken läggs till i mappen "favoriter". Alla ersättningar som kan göras i sparmallen anges med beskrivningar under mallfältet.
+
+En annan användbar konfigurationsändring är att inaktivera och omorganisera de stödda formaten. Låt oss använda Cybook Gen 3 igen som ett exempel. I "Inställningar" klickar du på "Insticksmoduler", går till "Enhetsgränssnitt", väljer "Cybook Gen 3 / Opus Device Interface" och klickar på "Anpassa insticksmodul". I konfigurationen för enheten visas en lista över e-bokformat. Här kan du avmarkera format som du inte vill skicka till din e-bokläsenhet. Du kan också ordna om formaten. Formatet högst upp i listan \(måste markeras\) är det som används för automatisk konvertering när en e-bok i ett format som inte stöds \(eller inte är markerat\) skickas till enheten.
+
+
+
+## Uppgift 6: E-bokvisaren
+
+Jag har antytt att calibre har möjlighet att även visa e-böcker. Allt du behöver göra är att välja den e-bok du vill läsa och klicka på knappen "Visa" i verktygsfältet för att få calibre att öppna e-boken i calibres e-bokvisare. Visaren stöder allt du kan förvänta dig, t.ex. bokmärken och navigering via innehållsförteckningen \(om e-boken har en\). Visaren kan emellertid inte läsa e-böcker skyddade med DRM.
+
+
+
+# Var kan man få hjälp
+
+Det första stället att leta efter hjälp är dialogrutan "Inställningar". Alla alternativ har tydliga beskrivningar, och det finns många alternativ. Om du vill ändra något i calibre kan det redan finnas ett alternativ för det. Det är också en bra idé att bekanta dig med inställningarna eftersom delar av dem, till exempel konvertering, bara är standardinställningar och kommer att visas för dig vid olika tillfällen så att de kan finjusteras för varje e-bok.
+
+Nästa ställe att titta på är användarhandboken på nätet. Klicka på knappen "Hjälp" i verktygsfältet för att öppna användarhandboken i din webbläsare. Det finns en mängd information i användarhandboken, inklusive tips och lösningar på vanliga problem. Det är också en bra idé att läsa calibres vanliga frågor för svar på återkommande frågor.
+
+Slutligen finns det ett calibre-forum på Mobileread, vilket är det officiella hjälpforumet. Det finns ett antal kunniga användare som svarar på frågor. Kovid och jag deltar också aktivt i att hjälpa nya och veterananvändare. Om du har en fråga eller behöver hjälp är det här det bästa stället att gå till. Om du har hittat ett fel eller vill be om en ny funktion är det okej att fråga om det på forumet, men det är också en bra idé att skicka in det till projektets felhanteringssystem. Foruminlägg tenderar att gå förlorade med tiden, medan calibres felhanteringssystem gör det enkelt att se vad som behöver åtgärdas eller arbetas vidare på.
+
+
+

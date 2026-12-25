@@ -1,0 +1,5 @@
+input: tests/corpus/synthetic/layout.epub
+input.sha256: 9d882899b3bb84a9d59ae8700dc1e5fa3b435dc292ba0ec9391b96f96d762aca
+command: ce-convert layout.epub layout.md
+command: ce-convert layout.epub layout.txt
+ce-convert: ce-convert 0.2.0

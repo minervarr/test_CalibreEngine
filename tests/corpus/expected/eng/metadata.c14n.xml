@@ -1,0 +1,17 @@
+<metadata>
+  <dc-metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:oebpackage="http://openebook.org/namespaces/oeb-package/1.0/">
+    <dc:Language>eng</dc:Language>
+    <dc:Title>Quick Start Guide</dc:Title>
+    <dc:Creator file-as="Schember, John" role="aut">John Schember</dc:Creator>
+    <dc:Contributor role="bkp">calibre (9.14.0) [http://calibre-ebook.com]</dc:Contributor>
+    <dc:Description>calibre Quick Start Guide</dc:Description>
+    <dc:Identifier id="uuid_id" scheme="uuid">258025ce-b69d-4bf8-ab9c-535a9b22fca8</dc:Identifier>
+  </dc-metadata>
+  <x-metadata>
+    <meta content="2026-11-03T19:58:12.542490+00:00" name="{http://calibre.kovidgoyal.net/2009/metadata}timestamp"></meta>
+    <meta content="cover" name="cover"></meta>
+    <meta content="chaptertour" name="ms-chaptertour"></meta>
+  </x-metadata>
+  <text-formatting>markdown</text-formatting>
+  <cover-relpath-from-base>images/000000.jpg</cover-relpath-from-base>
+</metadata>

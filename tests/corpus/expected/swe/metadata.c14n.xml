@@ -1,0 +1,20 @@
+<metadata>
+  <dc-metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:oebpackage="http://openebook.org/namespaces/oeb-package/1.0/">
+    <dc:Language>swe</dc:Language>
+    <dc:Title>Snabbstartguide</dc:Title>
+    <dc:Creator file-as="Schember, John" role="aut">John Schember</dc:Creator>
+    <dc:Contributor role="bkp">calibre (6.28.0) [https://calibre-ebook.com]</dc:Contributor>
+    <dc:Description>&lt;div&gt;
+&lt;p&gt;calibre snabbstartguide&lt;/p&gt;&lt;/div&gt;</dc:Description>
+    <dc:Date>0101-01-01T00:00:00+00:00</dc:Date>
+    <dc:Identifier id="uuid_id" scheme="uuid">b4df1764-2ae4-496d-9abd-ef28670d9e80</dc:Identifier>
+  </dc-metadata>
+  <x-metadata>
+    <meta content="Snabbstartguide" name="{http://calibre.kovidgoyal.net/2009/metadata}title_sort"></meta>
+    <meta content="2026-11-03T19:58:13.792620+00:00" name="{http://calibre.kovidgoyal.net/2009/metadata}timestamp"></meta>
+    <meta content="cover" name="cover"></meta>
+    <meta content="chaptertour" name="ms-chaptertour"></meta>
+  </x-metadata>
+  <text-formatting>markdown</text-formatting>
+  <cover-relpath-from-base>images/000000.jpg</cover-relpath-from-base>
+</metadata>

@@ -1,0 +1,5 @@
+input: tests/corpus/synthetic/encoding.epub
+input.sha256: 24726c238b6e1e30479dc304cc321121ac473d34c9e5b572d51a23fa9d08b085
+command: ce-convert encoding.epub encoding.md
+command: ce-convert encoding.epub encoding.txt
+ce-convert: ce-convert 0.2.0

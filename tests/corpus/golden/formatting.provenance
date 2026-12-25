@@ -1,0 +1,5 @@
+input: tests/corpus/synthetic/formatting.epub
+input.sha256: 4921929071ad75a0bd167815e159dbd77c4606cad533d73205eb8f53e34e0294
+command: ce-convert formatting.epub formatting.md
+command: ce-convert formatting.epub formatting.txt
+ce-convert: ce-convert 0.2.0

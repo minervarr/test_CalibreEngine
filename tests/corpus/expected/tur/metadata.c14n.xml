@@ -1,0 +1,21 @@
+<metadata>
+  <dc-metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:oebpackage="http://openebook.org/namespaces/oeb-package/1.0/">
+    <dc:Language>tur</dc:Language>
+    <dc:Title>Hızlı başlangıç Kılavuzu</dc:Title>
+    <dc:Creator file-as="Schember, John" role="aut">John Schember</dc:Creator>
+    <dc:Contributor role="bkp">calibre (4.23.0) [https://calibre-ebook.com]</dc:Contributor>
+    <dc:Description>&lt;div&gt;
+&lt;p&gt;calibre Hızlı Başlangıç Kılavuzu&lt;/p&gt;&lt;/div&gt;</dc:Description>
+    <dc:Publisher>Bahri Can GÖÇMEN</dc:Publisher>
+    <dc:Date>0101-01-01T00:00:00+00:00</dc:Date>
+    <dc:Identifier id="uuid_id" scheme="uuid">4c719947-5dfd-439c-9379-31039a5b0e6d</dc:Identifier>
+  </dc-metadata>
+  <x-metadata>
+    <meta content="Hızlı başlangıç Kılavuzu" name="{http://calibre.kovidgoyal.net/2009/metadata}title_sort"></meta>
+    <meta content="2020-09-08T08:28:26+00:00" name="{http://calibre.kovidgoyal.net/2009/metadata}timestamp"></meta>
+    <meta content="cover" name="cover"></meta>
+    <meta content="chaptertour" name="ms-chaptertour"></meta>
+  </x-metadata>
+  <text-formatting>markdown</text-formatting>
+  <cover-relpath-from-base>images/000000.jpeg</cover-relpath-from-base>
+</metadata>

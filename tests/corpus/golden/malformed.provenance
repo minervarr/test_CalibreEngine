@@ -1,0 +1,5 @@
+input: tests/corpus/synthetic/malformed.epub
+input.sha256: b866861a5b2822ef97dc79a6eaab832bd917a74b7b7f803fc2de9b3e7587d7d0
+command: ce-convert malformed.epub malformed.md
+command: ce-convert malformed.epub malformed.txt
+ce-convert: ce-convert 0.2.0

@@ -1,0 +1,5 @@
+input: tests/corpus/synthetic/semantics.epub
+input.sha256: cf2dff5da05b6f610965974bb6aa4ce547d6578ff227fb8a3e6bb47bfc9735ba
+command: ce-convert semantics.epub semantics.md
+command: ce-convert semantics.epub semantics.txt
+ce-convert: ce-convert 0.2.0

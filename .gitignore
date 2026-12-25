@@ -1,0 +1,10 @@
+build/
+.cache/
+__pycache__/
+.pytest_cache/
+.venv/
+examples/local/
+examples/buksNerio/out/
+examples/buksNerio/out*/
+examples/buksNerio/*.epub
+examples/buksNerio/*.log

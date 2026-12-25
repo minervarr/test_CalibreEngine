@@ -1,0 +1,21 @@
+<metadata>
+  <dc-metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:oebpackage="http://openebook.org/namespaces/oeb-package/1.0/">
+    <dc:Language>deu</dc:Language>
+    <dc:Title>Kurzanleitung</dc:Title>
+    <dc:Creator file-as="Schember, John" role="aut">John Schember</dc:Creator>
+    <dc:Contributor role="bkp">calibre (9.14.0) [http://calibre-ebook.com]</dc:Contributor>
+    <dc:Description>&lt;p&gt;Eine kurze Einführung in Calibre&lt;/p&gt;</dc:Description>
+    <dc:Subject>calibre</dc:Subject>
+    <dc:Subject>Anleitung</dc:Subject>
+    <dc:Date>2015-04-26T22:00:00+00:00</dc:Date>
+    <dc:Identifier id="uuid_id" scheme="uuid">cc07eaba-2d55-4021-acb0-221f7211bb50</dc:Identifier>
+  </dc-metadata>
+  <x-metadata>
+    <meta content="Kurzanleitung" name="{http://calibre.kovidgoyal.net/2009/metadata}title_sort"></meta>
+    <meta content="2026-11-03T19:58:12.130324+00:00" name="{http://calibre.kovidgoyal.net/2009/metadata}timestamp"></meta>
+    <meta content="cover" name="cover"></meta>
+    <meta content="chaptertour" name="ms-chaptertour"></meta>
+  </x-metadata>
+  <text-formatting>markdown</text-formatting>
+  <cover-relpath-from-base>images/000000.jpg</cover-relpath-from-base>
+</metadata>

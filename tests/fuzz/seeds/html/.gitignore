@@ -1,0 +1,5 @@
+# libFuzzer writes generated units next to the seed when it is passed as a
+# corpus directory. Keep only the checked-in seed in git.
+*
+!deep_nesting.html
+!.gitignore
