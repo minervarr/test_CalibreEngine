@@ -24,10 +24,14 @@ echo "==> dev tests"
 ctest --test-dir build/dev --output-on-failure
 
 echo "==> Python build-tool tests"
+# The tests live here but exercise the build tool of src_CalibreEngine and
+# look for a checkout from the current directory, so run them from there.
+src_dir="${CE_SRC_DIR:-$root/../src_CalibreEngine}"
 if command -v uv >/dev/null 2>&1; then
-    python3 -m pytest scripts/tests -q
+    # uv environment (pytest dev group) comes from src_CalibreEngine/scripts.
+    (cd "$src_dir" && uv run --project scripts pytest "$root/scripts/tests" -q -p no:cacheprovider)
 elif python3 -c 'import pytest' >/dev/null 2>&1; then
-    python3 -m pytest scripts/tests -q   # needs src_CalibreEngine next to this repo
+    (cd "$src_dir" && CE_SRC_DIR="$src_dir" python3 -m pytest "$root/scripts/tests" -q -p no:cacheprovider)
 else
     echo "pytest is not installed; skipping the Python build-tool tests" >&2
 fi
