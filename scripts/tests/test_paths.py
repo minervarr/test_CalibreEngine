@@ -10,9 +10,9 @@ from pathlib import Path
 
 from calibre_engine_build import paths
 
-# The build tool lives in src_CalibreEngine (sibling repository; CE_SRC_DIR overrides).
+# The build tool lives in src-epub-engine (sibling repository; CE_SRC_DIR overrides).
 _SRC_MARKER = (
-    Path(os.environ.get("CE_SRC_DIR", Path(__file__).resolve().parents[3] / "src_CalibreEngine"))
+    Path(os.environ.get("CE_SRC_DIR", Path(__file__).resolve().parents[3] / "src-epub-engine"))
     / "scripts" / "tests" / "x.py"
 )
 

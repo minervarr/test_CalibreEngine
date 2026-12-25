@@ -1,23 +1,23 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# test_CalibreEngine: unit tests (Catch2), conformance/golden/synthetic checks, fuzzers and examples
-# of calibreEngine. The program lives in a SIBLING repository (src_CalibreEngine); the documentation
-# in doc_CalibreEngine. Nothing is nested; override the paths with the cache variables below.
+# test-epub-engine: unit tests (Catch2), conformance/golden/synthetic checks, fuzzers and examples
+# of calibreEngine. The program lives in a SIBLING repository (src-epub-engine); the documentation
+# in doc-epub-engine. Nothing is nested; override the paths with the cache variables below.
 #
 #   git submodule update --init
-#   cmake -S test_CalibreEngine -B build -G Ninja && cmake --build build -j4 && ctest --test-dir build
+#   cmake -S test-epub-engine -B build -G Ninja && cmake --build build -j4 && ctest --test-dir build
 cmake_minimum_required(VERSION 3.20)
 
-set(CE_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_CalibreEngine" CACHE PATH
-    "Path of the calibreEngine repository (src_CalibreEngine)")
-set(CE_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_CalibreEngine" CACHE PATH
-    "Path of the calibreEngine documentation repository (doc_CalibreEngine); informational only")
+set(CE_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-epub-engine" CACHE PATH
+    "Path of the calibreEngine repository (src-epub-engine)")
+set(CE_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-epub-engine" CACHE PATH
+    "Path of the calibreEngine documentation repository (doc-epub-engine); informational only")
 
 get_filename_component(CE_SRC_DIR "${CE_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${CE_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${CE_SRC_DIR}/manifest.json")
   message(FATAL_ERROR
-    "test_CalibreEngine: the program (src_CalibreEngine) was not found at '${CE_SRC_DIR}'.\n"
-    "Clone/place src_CalibreEngine (with its submodules) next to test_CalibreEngine, "
-    "or pass -DCE_SRC_DIR=/path/to/src_CalibreEngine.")
+    "test-epub-engine: the program (src-epub-engine) was not found at '${CE_SRC_DIR}'.\n"
+    "Clone/place src-epub-engine (with its submodules) next to test-epub-engine, "
+    "or pass -DCE_SRC_DIR=/path/to/src-epub-engine.")
 endif()
 
 option(CE_BUILD_FUZZERS "Build libFuzzer targets (Clang only)" OFF)

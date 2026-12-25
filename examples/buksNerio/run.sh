@@ -10,7 +10,7 @@ set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(cd "$here/../.." && pwd)"
-src="${CE_SRC_DIR:-$root/../src_CalibreEngine}"   # program repository (src_CalibreEngine)
+src="${CE_SRC_DIR:-$root/../src-epub-engine}"   # program repository (src-epub-engine)
 binary="$root/build/release/ce-convert"
 input=""
 quiet=0
