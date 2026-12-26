@@ -7,7 +7,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 
-src_flags=(-DCE_SRC_DIR="${CE_SRC_DIR:-$root/../src-epub-engine}")
+src_flags=(-DCE_SRC_DIR="${CE_SRC_DIR:-$root/../src_EpubEngine}")
 
 echo "==> release build"
 cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCE_WARNINGS_AS_ERRORS=OFF "${src_flags[@]}"
@@ -24,11 +24,11 @@ echo "==> dev tests"
 ctest --test-dir build/dev --output-on-failure
 
 echo "==> Python build-tool tests"
-# The tests live here but exercise the build tool of src-epub-engine and
+# The tests live here but exercise the build tool of src_EpubEngine and
 # look for a checkout from the current directory, so run them from there.
-src_dir="${CE_SRC_DIR:-$root/../src-epub-engine}"
+src_dir="${CE_SRC_DIR:-$root/../src_EpubEngine}"
 if command -v uv >/dev/null 2>&1; then
-    # uv environment (pytest dev group) comes from src-epub-engine/scripts.
+    # uv environment (pytest dev group) comes from src_EpubEngine/scripts.
     (cd "$src_dir" && uv run --project scripts pytest "$root/scripts/tests" -q -p no:cacheprovider)
 elif python3 -c 'import pytest' >/dev/null 2>&1; then
     (cd "$src_dir" && CE_SRC_DIR="$src_dir" python3 -m pytest "$root/scripts/tests" -q -p no:cacheprovider)

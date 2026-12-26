@@ -4,14 +4,14 @@
 #   tools/pgo.sh
 #   tools/pgo.sh --jobs 8
 #
-# The program is built from src-epub-engine (CE_SRC_DIR overrides the sibling default); build
+# The program is built from src_EpubEngine (CE_SRC_DIR overrides the sibling default); build
 # products go under this repository's build/.
 # Training uses the bundled quick-start and synthetic corpus. The final binary
 # is build/release-pgo/ce-convert. The normal release preset is untouched.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-src="${CE_SRC_DIR:-$root/../src-epub-engine}"   # program repository (src-epub-engine)
+src="${CE_SRC_DIR:-$root/../src_EpubEngine}"   # program repository (src_EpubEngine)
 src="$(cd "$src" && pwd)"
 jobs="$(nproc)"
 while [[ $# -gt 0 ]]; do

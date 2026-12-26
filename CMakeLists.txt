@@ -1,23 +1,23 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# test-epub-engine: unit tests (Catch2), conformance/golden/synthetic checks, fuzzers and examples
-# of calibreEngine. The program lives in a SIBLING repository (src-epub-engine); the documentation
-# in doc-epub-engine. Nothing is nested; override the paths with the cache variables below.
+# test_EpubEngine: unit tests (Catch2), conformance/golden/synthetic checks, fuzzers and examples
+# of calibreEngine. The program lives in a SIBLING repository (src_EpubEngine); the documentation
+# in doc_EpubEngine. Nothing is nested; override the paths with the cache variables below.
 #
 #   git submodule update --init
-#   cmake -S test-epub-engine -B build -G Ninja && cmake --build build -j4 && ctest --test-dir build
+#   cmake -S test_EpubEngine -B build -G Ninja && cmake --build build -j4 && ctest --test-dir build
 cmake_minimum_required(VERSION 3.20)
 
-set(CE_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-epub-engine" CACHE PATH
-    "Path of the calibreEngine repository (src-epub-engine)")
-set(CE_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-epub-engine" CACHE PATH
-    "Path of the calibreEngine documentation repository (doc-epub-engine); informational only")
+set(CE_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_EpubEngine" CACHE PATH
+    "Path of the calibreEngine repository (src_EpubEngine)")
+set(CE_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_EpubEngine" CACHE PATH
+    "Path of the calibreEngine documentation repository (doc_EpubEngine); informational only")
 
 get_filename_component(CE_SRC_DIR "${CE_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${CE_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${CE_SRC_DIR}/manifest.json")
   message(FATAL_ERROR
-    "test-epub-engine: the program (src-epub-engine) was not found at '${CE_SRC_DIR}'.\n"
-    "Clone/place src-epub-engine (with its submodules) next to test-epub-engine, "
-    "or pass -DCE_SRC_DIR=/path/to/src-epub-engine.")
+    "test_EpubEngine: the program (src_EpubEngine) was not found at '${CE_SRC_DIR}'.\n"
+    "Clone/place src_EpubEngine (with its submodules) next to test_EpubEngine, "
+    "or pass -DCE_SRC_DIR=/path/to/src_EpubEngine.")
 endif()
 
 option(CE_BUILD_FUZZERS "Build libFuzzer targets (Clang only)" OFF)
@@ -34,9 +34,9 @@ add_subdirectory(third_party/catch2 EXCLUDE_FROM_ALL)
 enable_testing()
 add_subdirectory(tests)
 
-# --- optional GPU experiment: Latin-1 decoding by prefix scan (needs the sibling src-vulkan-compute-engine and glslc) ---
-set(CE_VKC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-vulkan-compute-engine" CACHE PATH
-    "Path of the vk_compute repository (src-vulkan-compute-engine), for the optional GPU Latin-1 test")
+# --- optional GPU experiment: Latin-1 decoding by prefix scan (needs the sibling src_VkCompute and glslc) ---
+set(CE_VKC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_VkCompute" CACHE PATH
+    "Path of the vk_compute repository (src_VkCompute), for the optional GPU Latin-1 test")
 get_filename_component(CE_VKC_DIR "${CE_VKC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 find_program(CE_GLSLC glslc)
 if(EXISTS "${CE_VKC_DIR}/CMakeLists.txt" AND CE_GLSLC)
@@ -59,7 +59,7 @@ if(EXISTS "${CE_VKC_DIR}/CMakeLists.txt" AND CE_GLSLC)
   add_test(NAME gpu_latin1_test COMMAND gpu_latin1_test)
   set_tests_properties(gpu_latin1_test PROPERTIES TIMEOUT 600 SKIP_RETURN_CODE 77)
 else()
-  message(STATUS "test-epub-engine: src-vulkan-compute-engine or glslc not found: gpu_latin1_test is not built")
+  message(STATUS "test_EpubEngine: src_VkCompute or glslc not found: gpu_latin1_test is not built")
 endif()
 
 if(CE_BUILD_FUZZERS)

@@ -1,5 +1,5 @@
 // bench_decode -- not a ctest. Times ce::decode_text (optimised Latin-1 / Windows-1252 paths) against the
-// ORIGINAL implementation, copied here verbatim from src-epub-engine/src/core/encoding.cpp before the change
+// ORIGINAL implementation, copied here verbatim from src_EpubEngine/src/core/encoding.cpp before the change
 // (per-byte append_utf8 into a string that only reserved size - offset). Output equality is tested in
 // tests/unit/test_encoding_math.cpp and re-checked at the start of this program.
 #include <algorithm>

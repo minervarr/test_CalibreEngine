@@ -141,7 +141,7 @@ def run_command(args: argparse.Namespace, extra: Sequence[str]) -> int:
     )
     ui.ok(f"\nDone: {paths.display(root, binary)}")
     if debug:
-        ui.note("  tests: configure test-epub-engine (CE_SRC_DIR points here) and run ctest")
+        ui.note("  tests: configure test_EpubEngine (CE_SRC_DIR points here) and run ctest")
     return 0
 
 
