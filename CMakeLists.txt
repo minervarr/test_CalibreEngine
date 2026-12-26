@@ -23,7 +23,7 @@ endif()
 option(CE_BUILD_FUZZERS "Build libFuzzer targets (Clang only)" OFF)
 option(CE_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
-# The program (ce_core, ce-convert) with its own third-party submodules.
+# The library (ce_core) with its own third-party submodules.
 add_subdirectory("${CE_SRC_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/calibreEngine")
 
 # Catch2 (submodule of this repository, tests only).
@@ -74,3 +74,12 @@ if(CE_BUILD_FUZZERS)
     target_link_options(${target} PRIVATE -fsanitize=fuzzer,address,undefined)
   endforeach()
 endif()
+
+# Developer CLI ce-convert (moved here from src_EpubEngine: a CLI is a developer tool, not the essential library).
+add_executable(ce-convert cli/main.cpp)
+target_link_libraries(ce-convert PRIVATE ce_core)
+target_compile_options(ce-convert PRIVATE -Wall -Wextra -Wpedantic)
+if(CE_WARNINGS_AS_ERRORS)
+  target_compile_options(ce-convert PRIVATE -Werror)
+endif()
+install(TARGETS ce-convert RUNTIME DESTINATION bin)
