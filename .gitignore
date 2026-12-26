@@ -8,3 +8,8 @@ examples/buksNerio/out/
 examples/buksNerio/out*/
 examples/buksNerio/*.epub
 examples/buksNerio/*.log
+
+# clangd-ready: compilation database links, cache and workspace config (never versioned)
+compile_commands.json
+.cache/
+.clangd
