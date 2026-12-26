@@ -125,8 +125,79 @@ theorem crc32_append (a b : List (BitVec 8)) :
     a.foldl bitwiseByte 0xFFFFFFFF |> fun r => b.foldl bitwiseByte r = (a ++ b).foldl bitwiseByte 0xFFFFFFFF := by
   simp [List.foldl_append]
 
+
+/-! ## GPU form of the Latin-1 decoder: output position by prefix count
+
+  Sequential `decode_latin1` appends one or two bytes per input byte, so every write depends on how many bytes were
+  written before. The GPU form removes the dependency: mark the high bytes (>= 0x80), take an inclusive prefix sum
+  (a parallel scan), and write byte i at index i + H(i), H(i) = number of high bytes before i.
+  PROVED (model of the output list): `prefix_length` and `total_length` (sizes), `inclusive_form` (the inclusive scan
+  the GPU runs gives the exclusive count), and `write_at` (byte j of the encoding of input byte i is exactly element
+  i + H(i) + j of the sequential output). NOT PROVED: that the shader or the C++ equals this model
+  (tests/gpu_latin1_test.cpp compares them, bit for bit, on both GPUs).
+-/
+namespace Scan
+/-- One Latin-1 byte as UTF-8 (the model of decode_latin1 in src/core/encoding.cpp:202-222). -/
+def enc (b : Nat) : List Nat := if b < 128 then [b] else [0xC0 ||| (b / 64), 0x80 ||| (b % 64)]
+def high (b : Nat) : Nat := if b < 128 then 0 else 1
+/-- Sequential decode: concatenate the encoding of every byte. -/
+def decode (l : List Nat) : List Nat := l.flatMap enc
+/-- GPU form: exclusive prefix count of high bytes; the output position of byte i is i + H i. -/
+def H (l : List Nat) (i : Nat) : Nat := ((l.take i).map high).sum
+
+theorem enc_length (b : Nat) : (enc b).length = 1 + high b := by
+  unfold enc high; split <;> simp
+
+/-- THE formula: everything before byte i occupies i + H(i) output bytes, so byte i is written at that position. -/
+theorem prefix_length (l : List Nat) (i : Nat) : (decode (l.take i)).length = min i l.length + H l i := by
+  induction l generalizing i with
+  | nil => simp [decode, H]
+  | cons a t ih =>
+    cases i with
+    | zero => simp [decode, H]
+    | succ i =>
+      have h := ih i
+      simp only [decode, H, List.take_succ_cons, List.flatMap_cons, List.length_append, List.map_cons, List.sum_cons, enc_length, List.length_cons] at h ⊢
+      omega
+
+/-- The total length is n + H(n): the buffer the GPU must allocate. -/
+theorem total_length (l : List Nat) : (decode l).length = l.length + H l l.length := by
+  have := prefix_length l l.length; simpa [decode] using this
+
+/-- The scan the GPU runs is inclusive: pos i = i + incl i - high(b_i), equal to the exclusive form. -/
+theorem inclusive_form (l : List Nat) (i : Nat) (h : i < l.length) :
+    H l i = ((l.take (i+1)).map high).sum - high (l[i]) := by
+  have : l.take (i+1) = l.take i ++ [l[i]] := by
+    rw [List.take_add_one]; simp [List.getElem?_eq_getElem h]
+  rw [this]
+  simp only [H, List.map_append, List.sum_append, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  omega
+
+/-- The scatter the GPU performs is the decode: the j-th output byte of input byte i sits at index i + H(i) + j. -/
+theorem write_at (l : List Nat) (i : Nat) (h : i < l.length) (j : Nat) (hj : j < (enc l[i]).length) :
+    (decode l)[i + H l i + j]? = some ((enc l[i])[j]) := by
+  have hs : l = l.take i ++ l[i] :: l.drop (i+1) := by
+    have := List.take_append_drop i l
+    rw [List.drop_eq_getElem_cons h] at this; exact this.symm
+  have hp := prefix_length l i
+  have hmin : min i l.length = i := Nat.min_eq_left (Nat.le_of_lt h)
+  have hd0 : ∀ (a b : List Nat) (x : Nat), decode (a ++ x :: b) = decode a ++ (enc x ++ decode b) := by
+    intro a b x; simp [decode, List.flatMap_append]
+  have hd : decode l = decode (l.take i) ++ (enc l[i] ++ decode (l.drop (i+1))) := by
+    have := hd0 (l.take i) (l.drop (i+1)) l[i]
+    rw [← hs] at this; exact this
+  rw [hd, List.getElem?_append_right (by omega)]
+  have : i + H l i + j - (decode (l.take i)).length = j := by omega
+  rw [this, List.getElem?_append_left hj]
+  simp [hj]
+
+
+end Scan
+
 end EpubProofs
 
 #print axioms EpubProofs.utf8_4
 #print axioms EpubProofs.table_eq_bitwise
 #print axioms EpubProofs.crc32_check
+#print axioms EpubProofs.Scan.write_at
+#print axioms EpubProofs.Scan.total_length

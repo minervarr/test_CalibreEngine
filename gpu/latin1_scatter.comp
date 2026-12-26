@@ -1,0 +1,19 @@
+#version 450
+// SPDX-License-Identifier: AGPL-3.0-only
+// Pass 3: byte i goes to index i + H(i), H(i) = inclusive scan - own flag (EpubProofs.Scan.write_at). Bytes are ORed into
+// zeroed words, so threads writing neighbouring bytes of one word do not collide.
+layout(local_size_x = 256) in;
+layout(std430, binding = 0) readonly buffer In { uint w[]; } src;
+layout(std430, binding = 1) readonly buffer Scan { uint s[]; } incl;
+layout(std430, binding = 2) buffer Out { uint w[]; } dst;
+layout(push_constant) uniform P { uint n; uint outWords; } pc;
+void put(uint pos, uint b) { atomicOr(dst.w[pos >> 2], b << ((pos & 3u) * 8u)); }
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= pc.n) return;
+    uint b = (src.w[i >> 2] >> ((i & 3u) * 8u)) & 0xFFu;
+    uint high = b >= 0x80u ? 1u : 0u;
+    uint pos = i + incl.s[i] - high;
+    if (high == 0u) put(pos, b);
+    else { put(pos, 0xC0u | (b >> 6)); put(pos + 1u, 0x80u | (b & 0x3Fu)); }
+}
