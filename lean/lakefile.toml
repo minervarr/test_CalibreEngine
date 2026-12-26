@@ -1,0 +1,5 @@
+name = "EpubProofs"
+defaultTargets = ["EpubProofs"]
+
+[[lean_lib]]
+name = "EpubProofs"
