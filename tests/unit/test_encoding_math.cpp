@@ -47,6 +47,46 @@ void put16(std::vector<std::uint8_t>& d, std::uint32_t unit, bool le) {
 
 }  // namespace
 
+
+namespace ref {  // verbatim copies of decode_utf16 / decode_windows_1252 before the pointer-writing rewrite (src/core/encoding.cpp)
+void append_utf8(std::string &out, std::uint32_t codepoint) {
+    if (codepoint <= 0x7f) { out.push_back(static_cast<char>(codepoint)); }
+    else if (codepoint <= 0x7ff) { out.push_back(static_cast<char>(0xc0 | (codepoint >> 6))); out.push_back(static_cast<char>(0x80 | (codepoint & 0x3f))); }
+    else if (codepoint <= 0xffff) { out.push_back(static_cast<char>(0xe0 | (codepoint >> 12))); out.push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3f))); out.push_back(static_cast<char>(0x80 | (codepoint & 0x3f))); }
+    else { out.push_back(static_cast<char>(0xf0 | (codepoint >> 18))); out.push_back(static_cast<char>(0x80 | ((codepoint >> 12) & 0x3f))); out.push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3f))); out.push_back(static_cast<char>(0x80 | (codepoint & 0x3f))); }
+}
+std::string utf16(const std::vector<std::uint8_t> &data, std::size_t offset, bool little_endian) {
+    std::string out;
+    out.reserve(data.size());
+    auto read_unit = [&data, little_endian](std::size_t index) -> std::uint32_t {
+        if (index + 1 >= data.size()) return 0;
+        if (little_endian) return static_cast<std::uint32_t>(data[index]) | (static_cast<std::uint32_t>(data[index + 1]) << 8);
+        return (static_cast<std::uint32_t>(data[index]) << 8) | static_cast<std::uint32_t>(data[index + 1]);
+    };
+    for (std::size_t i = offset; i + 1 < data.size(); i += 2) {
+        std::uint32_t unit = read_unit(i);
+        if (unit >= 0xd800 && unit <= 0xdbff) {
+            if (i + 3 < data.size()) {
+                const std::uint32_t low = read_unit(i + 2);
+                if (low >= 0xdc00 && low <= 0xdfff) { unit = 0x10000 + ((unit - 0xd800) << 10) + (low - 0xdc00); i += 2; } else { unit = 0xfffd; }
+            } else { unit = 0xfffd; }
+        } else if (unit >= 0xdc00 && unit <= 0xdfff) { unit = 0xfffd; }
+        append_utf8(out, unit);
+    }
+    return out;
+}
+std::uint32_t cp1252(std::uint8_t byte) {
+    static constexpr std::uint32_t high[32] = {0x20ac, 0xfffd, 0x201a, 0x0192, 0x201e, 0x2026, 0x2020, 0x2021, 0x02c6, 0x2030, 0x0160, 0x2039, 0x0152, 0xfffd, 0x017d, 0xfffd,
+                                               0xfffd, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022, 0x2013, 0x2014, 0x02dc, 0x2122, 0x0161, 0x203a, 0x0153, 0xfffd, 0x017e, 0x0178};
+    return (byte >= 0x80 && byte <= 0x9f) ? high[byte - 0x80] : byte;
+}
+std::string w1252(const std::vector<std::uint8_t> &data, std::size_t offset) {
+    std::string out;
+    for (std::size_t i = offset; i < data.size(); ++i) append_utf8(out, cp1252(data[i]));
+    return out;
+}
+}  // namespace ref
+
 TEST_CASE("crc32 matches the Lean model on 301 deterministic inputs") {
     for (const CrcVec& v : kCrc) {
         const auto d = inputBytes(v.n);
@@ -125,5 +165,27 @@ TEST_CASE("decode_text: Latin-1 and Windows-1252 for every byte value, alone and
         }
         REQUIRE(ce::decode_text(d, "latin1") == l);
         REQUIRE(ce::decode_text(d, "cp1252") == w);
+    }
+}
+
+TEST_CASE("decode_text: UTF-16 and Windows-1252 equal the pre-optimisation reference on random bytes, odd lengths and cut pairs") {
+    std::uint32_t x = 0xC0FFEEu;
+    auto next = [&x]() { x ^= x << 13; x ^= x >> 17; x ^= x << 5; return x; };
+    for (int it = 0; it < 6000; ++it) {
+        const std::size_t len = next() % 90;
+        std::vector<std::uint8_t> v(len);
+        for (auto &b : v) {
+            const std::uint32_t r = next();
+            // bias towards surrogate halves and the Windows-1252 high range so every branch is hit
+            b = (it % 3 == 0) ? static_cast<std::uint8_t>(0xd8 + (r % 8)) : (it % 3 == 1) ? static_cast<std::uint8_t>(0x80 + (r % 32)) : static_cast<std::uint8_t>(r);
+        }
+        // explicit encodings, no BOM sniffing in the way (a leading BOM is rare in this stream; the offset is 0 either way)
+        std::vector<std::uint8_t> bom_free = v;
+        if (bom_free.size() >= 2 && ((bom_free[0] == 0xff && bom_free[1] == 0xfe) || (bom_free[0] == 0xfe && bom_free[1] == 0xff))) bom_free[0] = 0x41;
+        if (bom_free.size() >= 3 && bom_free[0] == 0xef && bom_free[1] == 0xbb && bom_free[2] == 0xbf) bom_free[0] = 0x41;
+        if (bom_free.empty()) continue;
+        CHECK(ce::decode_text(bom_free, "utf-16le") == ref::utf16(bom_free, 0, true));
+        CHECK(ce::decode_text(bom_free, "utf-16be") == ref::utf16(bom_free, 0, false));
+        CHECK(ce::decode_text(bom_free, "windows-1252") == ref::w1252(bom_free, 0));
     }
 }
