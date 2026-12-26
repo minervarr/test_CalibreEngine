@@ -1,0 +1,32 @@
+# Maintainer: nava <nava@noreply.com>
+#
+# calibreEngine: native EPUB to Markdown/TXT/TXTZ converter (ce-convert).
+#
+# Builds from the local source tree (the submodules in third_party/ must be checked out):
+#   cd packaging/arch && makepkg -f      # produces calibreengine-*.pkg.tar.zst
+# Open the resulting package with the system software installer to install it.
+
+pkgname=calibreengine
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Fast native converter from EPUB to Markdown, plain text and TXTZ (ce-convert)'
+arch=('x86_64')
+url='https://github.com/minervarr/src-epub-engine'
+license=('GPL-3.0-or-later')
+depends=('gcc-libs')
+makedepends=('cmake' 'ninja' 'gcc')
+options=('!debug')
+
+_src="$(realpath "$startdir/../..")"
+
+build() {
+  cmake -S "$_src" -B "$srcdir/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCE_WARNINGS_AS_ERRORS=OFF
+  cmake --build "$srcdir/build"
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}
